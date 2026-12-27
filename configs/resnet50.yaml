@@ -1,0 +1,15 @@
+model: resnet50
+model_options: {dropout: 0.2}
+seed: 42
+epochs: 8
+patience: 3
+batch_size: 64
+learning_rate: tuned          # best value from the search below
+head_learning_rate_factor: 10 # the new last layer learns faster
+weight_decay: 0.01
+augment: true
+workers: 14
+tuning:                       # short runs on part of the training people
+  learning_rates: [0.00003, 0.0001, 0.0003]
+  epochs: 2
+  train_fraction: 0.3

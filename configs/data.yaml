@@ -1,0 +1,8 @@
+# Which sources play which role. Labels: 0 = real, 1 = fake.
+seed: 42
+split_fractions: {train: 0.70, val: 0.15, test: 0.15}
+sources:
+  wiki:       {label: 0, role: seen}
+  text2img:   {label: 1, role: seen}
+  inpainting: {label: 1, role: seen}
+  insight:    {label: 1, role: unseen}   # never used in training or validation

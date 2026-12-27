@@ -1,0 +1,8 @@
+# Model 6: frozen CLIP image encoder + one trained linear layer.
+encoder: ViT-L-14-quickgelu     # the architecture OpenAI's weights were trained with
+weights: openai
+seed: 42
+batch_size: 128
+workers: 14
+augmented_copies: 1             # train on the originals plus this many altered copies
+C: [0.0001, 0.001, 0.01, 0.1, 1.0]   # regularisation; best validation AUC wins

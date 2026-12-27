@@ -1,0 +1,18 @@
+# Face processing. The same rules apply to real and fake images.
+generator_size: 512       # DFF generators saved everything at 512x512...
+# ...with exactly these JPEG tables (brightness, colour), read from a DFF fake
+generator_jpeg_tables:
+  - [8, 6, 5, 8, 12, 20, 26, 31, 6, 6, 7, 10, 13, 29, 30, 28, 7, 7, 8, 12, 20, 29, 35, 28, 7, 9, 11, 15, 26, 44, 40, 31, 9, 11, 19, 28, 34, 55, 52, 39, 12, 18, 28, 32, 41, 52, 57, 46, 25, 32, 39, 44, 52, 61, 60, 51, 36, 46, 48, 49, 56, 50, 52, 50]
+  - [8, 9, 12, 24, 50, 50, 50, 50, 9, 11, 13, 33, 50, 50, 50, 50, 12, 13, 28, 50, 50, 50, 50, 50, 24, 33, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
+detector_canvas: 512
+min_confidence: 0.95
+min_face_side: 40         # pixels, in the restored image
+crop_scale: 1.3           # crop side = 1.3 x the longer side of the face box
+output_size: 224
+output_jpeg_quality: 95
+batch_size: 64
+workers: 7               # per detection shard
+min_colourfulness: 5      # below this a photo counts as grayscale and is dropped
+# Edited fakes: mean pixel change (0-255) needed in the crop, else it is a bystander.
+# Set by eye and from the gap in the score histogram; InsightFace edits are subtler.
+min_face_change: {inpainting: 6, insight: 3}
