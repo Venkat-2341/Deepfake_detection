@@ -1,0 +1,8 @@
+model: clip_linear
+unsure_between: [0.30, 0.70]   # fake probability that is reported as "Not sure"
+small_face: 120                # warn when the face crop has fewer pixels per side
+max_side: 1024                 # larger photos are first cut to the area around the face
+context: 3.0                   # ...this many times the face size
+heatmap_grid: 8
+max_upload: 15mb
+delete_uploads_after: 600      # seconds; temporary copies made by the web server

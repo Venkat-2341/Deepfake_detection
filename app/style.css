@@ -1,0 +1,54 @@
+/* Colours: deep blue to teal page, white cards, coral accent. */
+.gradio-container {background: linear-gradient(135deg, #2b1a8f 0%, #1257d6 48%, #06b6a4 100%) !important;
+                   min-height: 100vh; height: auto !important;}
+body {background: #06b6a4 !important;}
+footer {display: none !important;}
+
+.hero {text-align: center; padding: 26px 12px 10px;}
+.hero h1 {color: #fff; font-size: 2.7rem; font-weight: 800; letter-spacing: -0.02em; margin: 0;}
+.hero p {color: #e6f3ff; font-size: 1.15rem; margin: 8px 0 0;}
+
+/* One centred column at first; the result column joins it after an upload. */
+#stage {justify-content: center; align-items: flex-start; gap: 26px;}
+#photo-side {max-width: 560px;}
+#photo-side.moved {animation: slide-left .55s cubic-bezier(.2, .8, .2, 1);}
+#result-side {max-width: 640px; animation: appear .55s ease-out;}
+@keyframes slide-left {from {transform: translateX(50%);} to {transform: none;}}
+@keyframes appear {from {opacity: 0; transform: translateX(40px);} to {opacity: 1; transform: none;}}
+
+/* IDs, not classes: Gradio drops the class of a column when it is revealed. */
+#photo, #pictures, #feedback {background: #fff !important; border: 0 !important; border-radius: 20px !important;
+                box-shadow: 0 14px 40px rgba(10, 10, 60, .28);}
+#photo {overflow: hidden;}
+#pictures, #feedback {padding: 20px 22px !important;}
+#feedback h3 {font-size: 1.3rem; margin: 0 0 4px;}
+#feedback span, #feedback p, #feedback h3 {color: #1f2937;}
+#feedback button span, #feedback button {color: #fff;}
+.small p {color: #e6f3ff !important; font-size: .88rem; text-align: center;}
+.hint p {color: #4b5563 !important; font-size: .9rem; margin: 0;}
+
+.verdict {color: #fff; border-radius: 20px; padding: 24px 28px; box-shadow: 0 14px 40px rgba(10, 10, 60, .28);}
+.verdict.fake {background: linear-gradient(120deg, #b3123a, #d92638);}
+.verdict.real {background: linear-gradient(120deg, #04614a, #078055);}
+.verdict.unsure {background: linear-gradient(120deg, #92400e, #b45309);}
+.verdict.none, .verdict.busy {background: linear-gradient(120deg, #334155, #475569);}
+.verdict h2 {color: #fff; font-size: 2.3rem; font-weight: 800; margin: 0; line-height: 1.15;}
+.verdict .number {color: #fff; font-size: 1.25rem; margin: 10px 0 0;}
+.verdict .number b {color: #fff; font-size: 2rem; margin-right: 8px; white-space: nowrap;}
+.verdict .bar {height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .28); margin-top: 12px; overflow: hidden;}
+.verdict .bar div {height: 100%; border-radius: 6px; background: #fff;}
+.verdict ul {margin: 14px 0 0; padding-left: 20px;}
+.verdict li {color: #fff;}
+.verdict.busy h2 {animation: pulse 1.1s ease-in-out infinite alternate;}
+@keyframes pulse {from {opacity: .55;} to {opacity: 1;}}
+
+.choice {border-radius: 12px !important; color: #fff !important; font-weight: 700 !important; border: 0 !important;
+         min-width: 100px !important;}
+.choice.is-real {background: #078055 !important;}
+.choice.is-fake {background: #d92638 !important;}
+.choice.is-unknown {background: #475569 !important;}
+.choice:hover {filter: brightness(1.12);}
+.choice:disabled {opacity: .45;}
+
+@media (max-width: 760px) {#photo-side.moved {animation: none;} .hero h1 {font-size: 2rem;}}
+@media (prefers-reduced-motion: reduce) {#photo-side.moved, #result-side, .verdict.busy h2 {animation: none;}}
