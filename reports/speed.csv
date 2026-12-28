@@ -1,0 +1,7 @@
+model,size_mb,cpu_ms,gpu_ms
+logistic_regression,0.01,101.89,
+random_forest,290.22,261.83,
+small_cnn,9.42,30.42,2.27
+efficientnet_b0,16.04,32.97,13.17
+resnet50,94.04,61.02,8.1
+clip_linear,1370.25,728.52,18.16

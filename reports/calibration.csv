@@ -1,0 +1,13 @@
+model,temperature,set,error_before,error_after
+small_cnn,1.2654,test_seen,0.0072,0.0074
+small_cnn,1.2654,test_unseen,0.4457,0.4346
+small_cnn,1.2654,test_140k,0.5105,0.5014
+efficientnet_b0,1.3736,test_seen,0.0041,0.0014
+efficientnet_b0,1.3736,test_unseen,0.4818,0.4765
+efficientnet_b0,1.3736,test_140k,0.4981,0.4844
+resnet50,1.4158,test_seen,0.0033,0.0036
+resnet50,1.4158,test_unseen,0.4773,0.4696
+resnet50,1.4158,test_140k,0.4914,0.4772
+clip_linear,0.9979,test_seen,0.0069,0.0068
+clip_linear,0.9979,test_unseen,0.0655,0.0655
+clip_linear,0.9979,test_140k,0.2669,0.2672

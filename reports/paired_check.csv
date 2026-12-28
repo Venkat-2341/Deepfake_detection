@@ -1,0 +1,5 @@
+model,pairs,fake_scored_higher,fakes_caught,originals_flagged
+small_cnn,2150,0.639,0.072,0.023
+efficientnet_b0,2150,0.65,0.026,0.008
+resnet50,2150,0.709,0.03,0.006
+clip_linear,2150,0.984,0.82,0.033

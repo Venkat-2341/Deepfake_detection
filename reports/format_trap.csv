@@ -1,0 +1,5 @@
+features,seen_auc,seen_acc,unseen_auc,unseen_acc
+image size only,1.0,1.0,1.0,1.0
+JPEG table only,0.9875,0.9917,0.9875,0.9875
+bytes per pixel only,0.8315,0.7835,0.8322,0.7611
+all file facts,1.0,1.0,1.0,1.0

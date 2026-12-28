@@ -1,0 +1,17 @@
+model,condition,fakes,auc,fake_caught,real_called_fake
+logistic_regression,original,seen,0.8348,0.744,0.232
+logistic_regression,original,unseen,0.3813,0.132,0.232
+logistic_regression,JPEG 70,seen,0.8206,0.755,0.277
+logistic_regression,JPEG 70,unseen,0.3985,0.184,0.277
+logistic_regression,JPEG 50,seen,0.793,0.61,0.166
+logistic_regression,JPEG 50,unseen,0.3786,0.091,0.166
+logistic_regression,JPEG 30,seen,0.7562,0.304,0.058
+logistic_regression,JPEG 30,unseen,0.3721,0.015,0.058
+logistic_regression,blur 1px,seen,0.7809,0.636,0.198
+logistic_regression,blur 1px,unseen,0.3384,0.068,0.198
+logistic_regression,blur 2px,seen,0.7358,0.482,0.165
+logistic_regression,blur 2px,unseen,0.3896,0.067,0.165
+logistic_regression,shrink 112,seen,0.7686,0.757,0.356
+logistic_regression,shrink 112,unseen,0.3677,0.189,0.356
+logistic_regression,shrink 56,seen,0.7499,0.656,0.259
+logistic_regression,shrink 56,unseen,0.4253,0.185,0.259

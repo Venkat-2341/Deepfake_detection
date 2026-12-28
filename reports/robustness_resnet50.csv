@@ -1,0 +1,17 @@
+model,condition,fakes,auc,fake_caught,real_called_fake
+resnet50,original,seen,0.9997,0.994,0.01
+resnet50,original,unseen,0.6495,0.024,0.01
+resnet50,JPEG 70,seen,0.9992,0.988,0.016
+resnet50,JPEG 70,unseen,0.6457,0.043,0.016
+resnet50,JPEG 50,seen,0.9987,0.98,0.022
+resnet50,JPEG 50,unseen,0.6501,0.057,0.022
+resnet50,JPEG 30,seen,0.9964,0.973,0.04
+resnet50,JPEG 30,unseen,0.648,0.086,0.04
+resnet50,blur 1px,seen,0.9993,0.99,0.013
+resnet50,blur 1px,unseen,0.6153,0.029,0.013
+resnet50,blur 2px,seen,0.9928,0.972,0.071
+resnet50,blur 2px,unseen,0.6143,0.125,0.071
+resnet50,shrink 112,seen,0.9987,0.989,0.026
+resnet50,shrink 112,unseen,0.6205,0.067,0.026
+resnet50,shrink 56,seen,0.9833,0.99,0.243
+resnet50,shrink 56,unseen,0.6292,0.425,0.243

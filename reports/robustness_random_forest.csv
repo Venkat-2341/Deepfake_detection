@@ -1,0 +1,17 @@
+model,condition,fakes,auc,fake_caught,real_called_fake
+random_forest,original,seen,0.8055,0.858,0.501
+random_forest,original,unseen,0.4427,0.417,0.501
+random_forest,JPEG 70,seen,0.7894,0.908,0.646
+random_forest,JPEG 70,unseen,0.4468,0.574,0.646
+random_forest,JPEG 50,seen,0.7842,0.925,0.732
+random_forest,JPEG 50,unseen,0.4549,0.673,0.732
+random_forest,JPEG 30,seen,0.7629,0.954,0.831
+random_forest,JPEG 30,unseen,0.4643,0.807,0.831
+random_forest,blur 1px,seen,0.7666,0.928,0.774
+random_forest,blur 1px,unseen,0.4377,0.71,0.774
+random_forest,blur 2px,seen,0.6884,0.982,0.958
+random_forest,blur 2px,unseen,0.4561,0.943,0.958
+random_forest,shrink 112,seen,0.7442,0.972,0.905
+random_forest,shrink 112,unseen,0.4328,0.869,0.905
+random_forest,shrink 56,seen,0.6788,0.991,0.965
+random_forest,shrink 56,unseen,0.4426,0.952,0.965
