@@ -1,14 +1,16 @@
 import csv
 
 import numpy as np
+import pandas as pd
 import pytest
 import torch
 from PIL import Image
 
-from app.detector import FAKE, REAL, UNSURE, Result, decide
+from app.detector import FAKE, REAL, UNSURE, Detector, Result, decide
 from app.feedback import save_feedback
 from app.heatmap import overlay
-from src.config import ROOT
+from src.config import PROCESSED, ROOT
+from src.data.image_table import resolve
 from src.models.predictors import load_predictor, to_batch
 from src.training.retrain_feedback import is_acceptable, reviewed_faces
 
@@ -59,3 +61,15 @@ def test_area_influence_matches_the_normal_score():
         same = torch.cosine_similarity(predictor.encoder(batch), predictor.encoder.without_areas(batch, 8)[:1])
     assert same.item() > 0.9999
     assert predictor.area_influence(face, 8).shape == (8, 8)
+
+
+@pytest.mark.skipif(not (PROCESSED / "crops.csv").exists(), reason="needs the processed dataset")
+def test_website_scores_match_the_tested_ones():
+    """The site must process a photo exactly like the evaluation did."""
+    crops = pd.read_csv(PROCESSED / "crops.csv", low_memory=False)
+    crops = crops[crops.source.isin(["ffhq", "stylegan"])].sample(12, random_state=0)
+    detector = Detector()
+    for row in crops.itertuples():
+        site = detector.analyse(Image.open(resolve(row.path))).fake_probability
+        stored = detector.fake_probability([Image.open(PROCESSED / "faces" / row.file).convert("RGB")])[0]
+        assert site == pytest.approx(stored, abs=0.05)

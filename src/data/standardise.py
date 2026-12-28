@@ -28,6 +28,13 @@ def standardise(image, target_size, already_round_tripped, config):
     return image.resize(tuple(target_size), Image.BICUBIC)
 
 
+def as_saved_crop(crop, config):
+    """The crop exactly as crop_faces.py stores it. CLIP notices even this mild JPEG step."""
+    buffer = io.BytesIO()
+    crop.save(buffer, "JPEG", quality=config["output_jpeg_quality"], subsampling="4:4:4")
+    return Image.open(buffer).convert("RGB")
+
+
 def colourfulness(image):
     """Average gap between the strongest and weakest channel; near 0 = grayscale."""
     pixels = np.asarray(image.resize((64, 64), Image.BOX), np.int16)

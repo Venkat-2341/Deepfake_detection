@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 
 from src.config import ROOT, load_config
 from src.data.detect_faces import largest_face
-from src.data.standardise import colourfulness, letterbox, square_crop_box, standardise
+from src.data.standardise import as_saved_crop, colourfulness, letterbox, square_crop_box, standardise
 from src.models.predictors import load_predictor
 
 FAKE, REAL, UNSURE, NO_FACE = "Likely FAKE", "Likely REAL", "Not sure", "No face found"
@@ -80,6 +80,7 @@ class Detector:
             return Result(NO_FACE, warnings=["The face was too unclear to analyse."])
         size = (self.faces["output_size"],) * 2
         crop = image.crop(square_crop_box(face, image.size, self.faces["crop_scale"])).resize(size, Image.BICUBIC)
+        crop = as_saved_crop(crop, self.faces)
         probability = float(self.fake_probability([crop])[0])
         verdict, confidence = decide(probability, self.site["unsure_between"])
         return Result(verdict, probability, confidence, crop, self.warnings(image, original_side, count))

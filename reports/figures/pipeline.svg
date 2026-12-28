@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Pipeline: photo, face detection, same processing for all, face crop, frozen CLIP, linear layer, calibrated verdict">
+<rect width="1000" height="250" rx="14" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#666"/></marker></defs>
+<rect x="7" y="34" width="146" height="86" rx="10" fill="#eef4fd" stroke="#c9d3df"/><text x="80" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#191919">Photo</text><text x="80" y="87" text-anchor="middle" font-size="11.5" fill="#555">any size</text>
+<path d="M155 77H173" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="175" y="34" width="146" height="86" rx="10" fill="#eef4fd" stroke="#c9d3df"/><text x="248" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#191919">Find the face</text><text x="248" y="87" text-anchor="middle" font-size="11.5" fill="#555">MTCNN, largest face</text>
+<path d="M323 77H341" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="343" y="34" width="146" height="86" rx="10" fill="#fdf1ea" stroke="#c9d3df"/><text x="416" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#191919">Same history</text><text x="416" y="87" text-anchor="middle" font-size="11.5" fill="#555">512 px + JPEG round trip,</text>
+<text x="416" y="103" text-anchor="middle" font-size="11.5" fill="#555">then restore proportions</text>
+<path d="M491 77H509" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="511" y="34" width="146" height="86" rx="10" fill="#eef4fd" stroke="#c9d3df"/><text x="584" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#191919">Face crop</text><text x="584" y="87" text-anchor="middle" font-size="11.5" fill="#555">224 x 224 pixels</text>
+<path d="M659 77H677" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="679" y="34" width="146" height="86" rx="10" fill="#eef4fd" stroke="#c9d3df"/><text x="752" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#191919">CLIP ViT-L/14</text><text x="752" y="87" text-anchor="middle" font-size="11.5" fill="#555">frozen, 768 numbers</text>
+<path d="M827 77H845" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="847" y="34" width="146" height="86" rx="10" fill="#e6f8f4" stroke="#c9d3df"/><text x="920" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#191919">Linear layer</text><text x="920" y="87" text-anchor="middle" font-size="11.5" fill="#555">769 trained weights</text>
+<path d="M920 122V174H811" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="625" y="148" width="182" height="54" rx="10" fill="#d92638"/><text x="716" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Likely FAKE</text><text x="716" y="190" text-anchor="middle" font-size="12" fill="#fff">70% or more</text>
+<rect x="429" y="148" width="182" height="54" rx="10" fill="#b45309"/><text x="520" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Not sure</text><text x="520" y="190" text-anchor="middle" font-size="12" fill="#fff">30% to 70%</text>
+<rect x="233" y="148" width="182" height="54" rx="10" fill="#078055"/><text x="324" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Likely REAL</text><text x="324" y="190" text-anchor="middle" font-size="12" fill="#fff">30% or less</text>
+<text x="520" y="226" text-anchor="middle" font-size="12" fill="#555">calibrated probability that the face is fake</text></svg>
